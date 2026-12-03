@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-card, .admin-dashboard {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .hidden {
+            display: none;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            margin-top: 20px;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- অ্যাডমিন লগইন ফর্ম -->
+    <div id="loginSection" class="login-card">
+        <h2>অ্যাডমিন লগইন</h2>
+        <div id="errorMessage" class="error"></div>
+        <form id="adminLoginForm">
+            <input type="password" id="adminPassword" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" required>
+            <button type="submit">লগইন করুন</button>
+        </form>
+    </div>
+
+    <!-- মূল অ্যাডমিন প্যানেল ড্যাশবোর্ড (লগইন করার পর দেখাবে) -->
+    <div id="dashboardSection" class="admin-dashboard hidden">
+        <h2>স্বাগতম, বস! 👑</h2>
+        <p>এটি আপনার সিক্রেট অ্যাডমিন প্যানেল। এখান থেকে আপনি সবকিছু নিয়ন্ত্রণ করতে পারবেন।</p>
+        <!-- এখানে আপনার অন্যান্য অ্যাডমিন কন্ট্রোল বা অপশনগুলো যোগ করতে পারেন -->
+        <button class="logout-btn" onclick="logoutAdmin()">লগআউট</button>
+    </div>
+
+    <script>
+        // আপনার সার্ভারের পাসওয়ার্ডের সাথে মিল রেখে এখানে পাসওয়ার্ড সেট করুন
+        const correctPassword = "123"; // আপনার ইচ্ছামতো পাসওয়ার্ড দিন বা ব্যাকএন্ডের সাথে যুক্ত করুন
+
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminPasswordInput = document.getElementById('adminPassword');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // পেজ লোড হলে চেক করা আগে লগইন করা আছে কিনা
+        if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+            showDashboard();
+        }
+
+        adminLoginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const enteredPassword = adminPasswordInput.value;
+
+            if (enteredPassword === correctPassword) {
+                localStorage.setItem('isAdminLoggedIn', 'true');
+                showDashboard();
+                errorMessage.textContent = '';
+            } else {
+                errorMessage.textContent = 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।';
+                adminPasswordInput.value = '';
+            }
+        });
+
+        function showDashboard() {
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('isAdminLoggedIn');
+            dashboardSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            adminPasswordInput.value = '';
+        }
+    </script>
+
+</body>
+</html>
