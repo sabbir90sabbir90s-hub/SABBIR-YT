@@ -1,0 +1,4 @@
+// পাসওয়ার্ডটি কোডের ভেতরে এভাবে সেট করে দিতে পারেন
+const ADMIN_PASSWORD = process.env.FFX_PASS || "sabbir2026";
+Update my Node.js server code so that the admin panel password is automatically set to "sabbir2026" inside the code if the FFX-PASS environment variable is missing. Remove any red warning banners or error messages on the /admin login page about FFX-PASS not being set, and make sure entering "sabbir2026" logs me directly into the admin dashboard with full access. Provide the complete, ready-to-deploy code.
+
